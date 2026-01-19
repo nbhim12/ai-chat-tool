@@ -1,5 +1,6 @@
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../lib/auth"
+import { ChatHeader } from "../../components/chat/ChatHeader"
 
 export default async function ChatPage() {
   const session = await getServerSession(authOptions)
@@ -9,10 +10,11 @@ export default async function ChatPage() {
   }
 
   return (
-    <main className="p-6">
-      <h1 className="text-lg font-semibold">
-        AI Chat
-      </h1>
+    <main className="flex min-h-screen flex-col">
+      <ChatHeader />
+      <div className="flex-1 p-6">
+        {/* Chat UI will go here */}
+      </div>
     </main>
   )
 }
